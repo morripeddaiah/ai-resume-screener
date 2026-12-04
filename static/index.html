@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentLens AI — Resume Screening &amp; NLP Ranker</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">TL</div>
+      <div>
+        <h1>TalentLens AI</h1>
+        <p>NLP &amp; scikit-learn Resume Screening with GenAI Candidate Insights</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="loadSamplesBtn" class="btn btn-secondary">Load Sample Role &amp; Candidates</button>
+      <button id="exportResultsBtn" class="btn btn-secondary" disabled>Export CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="setup-grid">
+      <article class="card">
+        <div class="card-header">
+          <h2>1. Job Description &amp; Requirements</h2>
+          <select id="presetSelect" aria-label="Job Description Preset">
+            <option value="">Choose a role preset...</option>
+            <option value="ml_genai_engineer">ML &amp; Generative AI Engineer</option>
+            <option value="backend_python">Senior Python Backend Engineer</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>
+            Job Description
+            <textarea id="jdInput" rows="7" placeholder="Paste the target job description here..."></textarea>
+          </label>
+          <div class="form-row">
+            <label>
+              Must-Have Skills (comma-separated)
+              <input type="text" id="skillsInput" placeholder="Python, scikit-learn, NLP, FastAPI, Docker" />
+            </label>
+            <label>
+              Minimum Experience (years)
+              <input type="number" id="minExpInput" min="0" max="40" step="0.5" value="0" />
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>2. Candidate Resumes</h2>
+          <span class="badge" id="candidateModeBadge">Upload PDF / DOCX / TXT</span>
+        </div>
+
+        <label class="dropzone" for="resumeFiles">
+          <input type="file" id="resumeFiles" multiple accept=".pdf,.docx,.txt,.md" />
+          <strong>Click to select multiple resumes</strong>
+          <span>Supports PDF, DOCX, TXT, MD</span>
+        </label>
+
+        <div id="fileList" class="file-list"></div>
+
+        <div class="actions-bar">
+          <button id="screenFilesBtn" class="btn btn-primary">Screen Uploaded Files</button>
+          <button id="screenSampleBtn" class="btn btn-accent-outline">Run Demo on 4 Sample Candidates</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>Ranked Candidate Leaderboard</h2>
+          <p id="resultsMeta" class="muted-sub"></p>
+        </div>
+        <div id="targetSkillsBar" class="chip-group"></div>
+      </div>
+
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
