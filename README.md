@@ -1,3 +1,13 @@
+---
+title: TalentLens AI Resume Screener
+emoji: 📄
+colorFrom: indigo
+colorTo: cyan
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # TalentLens AI — AI Resume Screening System
 
 An NLP and Machine Learning resume screening platform powered by **FastAPI**, **scikit-learn**, and **Generative AI** candidate fit summaries. It parses PDF, DOCX, and TXT resumes, ranks applicants against a Job Description using TF-IDF cosine similarity and skill-gap analysis, and generates recruiter-ready interview questions.
